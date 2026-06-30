@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Orthopaedic Consultation | OrthoNow</title>
+  <meta name="description" content="Get an expert orthopaedic opinion for knee or back pain at OrthoNow clinics in Bengaluru.">
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #566574;
+      --line: #d8e0e7;
+      --panel: #f6f8f8;
+      --accent: #0b7f70;
+      --accent-dark: #075f55;
+      --warm: #f4b24d;
+      --white: #ffffff;
+      --danger: #a73535;
+      --shadow: 0 18px 45px rgba(23, 33, 43, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      background:
+        linear-gradient(132deg, rgba(11, 127, 112, 0.10), rgba(244, 178, 77, 0.12) 48%, rgba(255,255,255,0) 49%),
+        var(--white);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px 10px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 1.04rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--accent);
+      font-weight: 900;
+    }
+
+    .call-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      background: rgba(255,255,255,0.76);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--warm);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(2.35rem, 6vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      max-width: 620px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.14rem;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin-top: 28px;
+    }
+
+    .proof {
+      border-top: 3px solid var(--accent);
+      background: rgba(255,255,255,0.78);
+      padding: 13px 12px;
+      min-height: 86px;
+    }
+
+    .proof strong {
+      display: block;
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .proof span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .form-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .form-panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      line-height: 1.16;
+    }
+
+    .form-panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    input {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 0 13px;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    input:focus {
+      outline: 3px solid rgba(11,127,112,0.18);
+      border-color: var(--accent);
+    }
+
+    .error {
+      min-height: 21px;
+      margin-top: 8px;
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cta {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 7px;
+      color: var(--white);
+      background: var(--accent);
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .cta:hover,
+    .cta:focus {
+      background: var(--accent-dark);
+    }
+
+    .microcopy {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .thanks {
+      display: none;
+      border: 1px solid rgba(11,127,112,0.28);
+      background: rgba(11,127,112,0.08);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .thanks h2 {
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+
+    .below {
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .below-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .note {
+      min-height: 84px;
+      padding: 0 0 0 14px;
+      border-left: 3px solid var(--warm);
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .note span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding-top: 14px;
+      }
+
+      .call-link {
+        min-width: 44px;
+        padding: 0 12px;
+        font-size: 0.88rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 28px;
+        gap: 24px;
+      }
+
+      h1 {
+        font-size: clamp(2.18rem, 12vw, 3.6rem);
+      }
+
+      .subhead {
+        font-size: 1rem;
+      }
+
+      .proof-row {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
+      }
+
+      .proof {
+        min-height: 68px;
+      }
+
+      .form-panel {
+        padding: 20px;
+      }
+
+      .below-inner {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar" aria-label="OrthoNow header">
+      <div class="brand" aria-label="OrthoNow">
+        <span class="brand-mark">ON</span>
+        <span>OrthoNow</span>
+      </div>
+      <a class="call-link" href="tel:+918000000000" data-cta-location="header">Call Now</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Bengaluru knee and back pain consultation</p>
+        <h1>Get an expert orthopaedic opinion without waiting weeks.</h1>
+        <p class="subhead">Book a consultation at OrthoNow for knee pain, back pain, sports injuries, or recurring joint discomfort. Our care team will call back to confirm the right clinic and time.</p>
+
+        <div class="proof-row" aria-label="Trust signals">
+          <div class="proof">
+            <strong>9 clinics</strong>
+            <span>Across Bengaluru, Hyderabad, and Chennai</span>
+          </div>
+          <div class="proof">
+            <strong>4.8/5</strong>
+            <span>Average patient rating across locations</span>
+          </div>
+          <div class="proof">
+            <strong>Same day</strong>
+            <span>Callback for consultation enquiries</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="form-panel" aria-label="Book consultation form">
+        <form id="consultationForm" novalidate>
+          <h2>Book your consultation</h2>
+          <p>Share two details. A care coordinator will call you back.</p>
+
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required>
+
+          <input id="clinicPreference" name="clinicPreference" type="hidden" value="Bengaluru">
+          <div class="error" id="formError" role="alert"></div>
+
+          <button class="cta" type="submit">Request a callback</button>
+          <div class="microcopy">No spam. Your number is used only to confirm this enquiry.</div>
+        </form>
+
+        <div class="thanks" id="thankYou" aria-live="polite">
+          <h2>Thank you. We received your enquiry.</h2>
+          <p>OrthoNow will call you shortly to confirm your consultation details.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section class="below" aria-label="Why patients choose OrthoNow">
+    <div class="below-inner">
+      <div class="note">
+        <strong>Specialist-led diagnosis</strong>
+        <span>Speak with orthopaedic teams used to treating working professionals with knee and back pain.</span>
+      </div>
+      <div class="note">
+        <strong>Convenient clinic matching</strong>
+        <span>The callback team helps pick a nearby clinic based on your location and concern.</span>
+      </div>
+      <div class="note">
+        <strong>Focused first visit</strong>
+        <span>Arrive with the right context so your consultation starts with the problem, not paperwork.</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+
+      var form = document.getElementById('consultationForm');
+      var error = document.getElementById('formError');
+      var thankYou = document.getElementById('thankYou');
+      var clinicInput = document.getElementById('clinicPreference');
+      var params = new URLSearchParams(window.location.search);
+      var clinicFromUrl = params.get('clinic');
+
+      if (clinicFromUrl) {
+        clinicInput.value = clinicFromUrl.slice(0, 60);
+      }
+
+      function cleanPhone(value) {
+        return value.replace(/[^\d]/g, '').slice(-10);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        error.textContent = '';
+
+        var name = document.getElementById('name').value.trim();
+        var phone = cleanPhone(document.getElementById('phone').value);
+
+        if (name.length < 2) {
+          error.textContent = 'Please enter your name.';
+          return;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+          error.textContent = 'Please enter a valid 10-digit mobile number.';
+          return;
+        }
+
+        window.dataLayer.push({
+          event: 'consultation_form_submitted',
+          form_name: 'orthonow_consultation_landing_page',
+          clinic_preference: clinicInput.value,
+          lead_source: 'Google Ads - Consultation Landing Page',
+          phone_country_code: '+91'
+        });
+
+        form.style.display = 'none';
+        thankYou.style.display = 'block';
+      });
+    }());
+  </script>
+</body>
+</html>
